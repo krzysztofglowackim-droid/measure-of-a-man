@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MEASURE OF A MAN - A Game of Trust</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="game-container">
+    <!-- Intro Slides -->
+    <section class="intro-slide active" id="intro-scientific">
+      <div class="slide-content">
+        <div class="slide-header">
+          <h1 id="intro-title">MEASURE OF A MAN</h1>
+          <p class="subtitle" id="intro-subtitle">A story about trust that builds the world</p>
+        </div>
+        <div class="slide-body">
+          <h2 id="scientific-context">Scientific Context</h2>
+          <p id="biologists-question">Biologists have been asking for years:</p>
+          <p class="question-text" id="main-question"><strong>Where did helping strangers come from in evolution?</strong></p>
+          <p id="family-help">Helping family makes sense – you share genes.</p>
+          <p id="self-help">Helping yourself – that's pure selfishness.</p>
+          <p id="stranger-help">But helping someone you don't know, who isn't related to you, and who you might never see again?</p>
+          <p id="why-question">Why would you do that?</p>
+          <p class="emphasis" id="not-should">What you'll play here isn't about what you <em>should</em> do.</p>
+          <p class="emphasis" id="benefits-you">What you'll play here is about what <em>benefits you</em>.</p>
+        </div>
+        <button class="continue-btn" id="start-btn" onclick="nextSlide()">Continue</button>
+      </div>
+    </section>
+
+    <section class="intro-slide" id="intro-story">
+      <div class="slide-content">
+        <div class="slide-header">
+          <h1 id="intro-title-2">MEASURE OF A MAN</h1>
+          <p class="subtitle" id="intro-subtitle-2">A decision game about cold calculation of gains and losses</p>
+        </div>
+        <div class="slide-body">
+          <p id="intro-description">You have no moral code.</p>
+          <p id="no-heart">You don't act from the heart.</p>
+          <p id="self-interest">You make decisions solely from the perspective of <strong>self-interest</strong>.</p>
+          <p class="character-intro" id="character-name">Your name is <strong>Arin</strong>.</p>
+          <p id="wander">You wander through lawless lands.</p>
+          <p id="nothing">You have nothing – except the decisions you'll make.</p>
+          <p id="meet-selena">You'll meet <strong>Selena</strong>.</p>
+          <p id="not-about-her">But this game isn't about her.</p>
+          <p id="about-you">This game is about you.</p>
+          <p class="emphasis" id="trust-pays">About whether trust in a world of strangers <em>pays off</em>.</p>
+        </div>
+        <button class="continue-btn" id="start-btn-2" onclick="startGame()">Begin Your Journey</button>
+      </div>
+    </section>
+
+    <!-- Game Content -->
+    <section class="game-content" id="game-content">
+      <div class="game-header">
+        <div class="character-info">
+          <span class="character-name">Arin</span>
+          <span class="game-progress"><span id="puzzle-text-ui">Puzzle</span> <span id="current-puzzle">1</span> <span id="of-text">of</span> 9</span>
+        </div>
+        <div class="game-stats">
+          <div class="stat">
+            <span class="stat-label" id="points-label">Points</span>
+            <span class="points-display" id="points-display">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label" id="trust-label">Trust Level</span>
+            <div class="trust-meter">
+              <div class="trust-fill" id="trust-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="back-btn" id="back-btn" onclick="goBack()" style="display: none;">
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="puzzle-container">
+        <div class="puzzle-content">
+          <div class="puzzle-text" id="puzzle-text">
+            <!-- Puzzle content will be loaded here -->
+          </div>
+          
+          <div class="decision-options" id="decision-options">
+            <!-- Decision buttons will be loaded here -->
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="explanation-panel" id="explanation-panel">
+        <div class="explanation-content">
+          <h3 id="explanation-title">Scientific Explanation</h3>
+          <p id="explanation-text"></p>
+          <button class="continue-btn" id="explanation-continue-btn" onclick="nextPuzzle()">Continue</button>
+        </div>
+      </div>
+
+      <!-- Scientific Context Panel -->
+      <div class="scientific-panel" id="scientific-panel">
+        <div class="scientific-content">
+          <div class="scientific-header">
+            <h3>🧬 Scientific Context</h3>
+            <button class="close-scientific" onclick="closeScientificPanel()">×</button>
+          </div>
+          <div class="scientific-text" id="scientific-text"></div>
+          <div class="scientific-actions">
+            <button class="continue-scientific-btn" onclick="continueFromScientific()">Continue to Next Puzzle</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Screen -->
+    <section class="game-over" id="game-over">
+      <div class="game-over-content">
+        <h2 id="game-over-title">Game Over</h2>
+        <p id="game-over-text"></p>
+        <button class="restart-btn" onclick="restartGame()">Try Again</button>
+      </div>
+    </section>
+
+    <!-- Final Screen -->
+    <section class="final-screen" id="final-screen">
+      <div class="final-content">
+        <h2 id="final-title">Your Journey Ends</h2>
+        <div class="final-text" id="final-text">
+          <!-- Final narrative will be loaded here -->
+        </div>
+        <div class="scientific-summary" id="scientific-summary">
+          <!-- Scientific summary will be loaded here -->
+        </div>
+        <button class="restart-btn" onclick="restartGame()">Play Again</button>
+      </div>
+    </section>
+
+
+    <!-- Magician Character - Fixed on Right Side -->
+    <div class="magician-container" id="magician-container">
+      <div class="magician-character">
+        <div class="magician-body">
+          <div class="magician-head">
+            <div class="magician-face">
+              <div class="magician-eyes">
+                <div class="magician-eye left-eye">
+                  <div class="pupil"></div>
+                </div>
+                <div class="magician-eye right-eye">
+                  <div class="pupil"></div>
+                </div>
+              </div>
+              <div class="magician-mouth"></div>
+            </div>
+            <div class="magician-hat">
+              <div class="hat-brim"></div>
+              <div class="hat-top"></div>
+              <div class="magic-sparkles">
+                <div class="sparkle sparkle-1"></div>
+                <div class="sparkle sparkle-2"></div>
+                <div class="sparkle sparkle-3"></div>
+              </div>
+            </div>
+          </div>
+          <div class="magician-robe">
+            <div class="robe-body"></div>
+            <div class="robe-sleeves">
+              <div class="sleeve left-sleeve"></div>
+              <div class="sleeve right-sleeve"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="magician-dialogue" id="magician-dialogue">
+        <div class="dialogue-bubble">
+          <p id="dialogue-text">What will you choose, traveler?</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
